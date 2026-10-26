@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrical Engineering Notes and Slides</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:Arial,sans-serif; color:#222; min-height:100vh;
+    background:linear-gradient(180deg,#e6e0f8 0%,#f3effc 45%,#ffffff 100%); background-attachment:fixed; }
+  header { text-align:center; padding:40px 15px 20px; }
+  header h1 { margin:0; color:#000; font-weight:bold; font-size:2.4rem; line-height:1.3;
+    font-family:"Brush Script MT","Segoe Script","Lucida Handwriting",cursive; }
+  main { max-width:800px; margin:0 auto; padding:10px 15px 40px; }
+  #learnPage { max-width:1050px; }
+  .card { background:#fff; border:2px solid #d4c8f2; border-radius:12px; padding:20px; margin-bottom:22px;
+    box-shadow:0 3px 8px rgba(120,90,190,.12); }
+  .card h2 { margin-top:0; color:#000; }
+  .btn { background:#000; color:#fff; border:none; padding:11px 20px; font-size:15px; border-radius:6px; cursor:pointer; margin:4px 6px 4px 0; }
+  .btn:hover { background:#333; }
+  .btn.small { padding:6px 12px; font-size:13px; }
+  .btn.big { display:block; width:100%; padding:18px; font-size:20px; margin:0; }
+  input[type=file], input[type=text], select, textarea { width:100%; padding:10px; border:2px dashed #b9a7ea; border-radius:8px; background:#faf8ff; margin-bottom:10px; font-size:15px; font-family:inherit; }
+  input[type=text], select, textarea { border-style:solid; }
+  .file-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid #eee; }
+  .file-row .name { flex:1 1 200px; word-break:break-word; }
+  .output { margin-top:15px; line-height:1.6; }
+  .output li { margin-bottom:12px; }
+  details { margin-top:4px; }
+  summary { cursor:pointer; color:#5b3fb0; font-weight:bold; }
+  .muted { color:#666; font-size:14px; }
+  .opt { display:block; width:100%; text-align:left; background:#faf8ff; border:2px solid #d4c8f2; border-radius:8px; padding:8px 12px; margin:5px 0; cursor:pointer; font-size:15px; }
+  .opt.right { background:#d9f5df; border-color:#4caf50; }
+  .opt.wrong { background:#fde0e0; border-color:#e57373; }
+  .blank { width:220px; margin:6px 6px 6px 0; }
+  .sumbox { background:#faf8ff; border-left:5px solid #b9a7ea; padding:10px 16px; margin:12px 0; border-radius:6px; }
+  .wish { text-align:center; font-family:"Brush Script MT","Segoe Script",cursive; font-size:1.6rem; margin-top:24px; color:#000; }
+  .hidden { display:none; }
+  #learnGrid { display:grid; grid-template-columns:230px 1fr; gap:20px; align-items:start; }
+  .unit { padding:9px 12px; border-radius:8px; cursor:pointer; margin-bottom:6px; background:#faf8ff; border:2px solid #d4c8f2; word-break:break-word; }
+  .unit.on { background:#000; color:#fff; border-color:#000; }
+  .chip { display:inline-block; background:#faf8ff; border:2px solid #b9a7ea; border-radius:16px; padding:4px 12px; margin:3px 4px 3px 0; cursor:pointer; font-size:14px; }
+  .vids { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
+  .vid { cursor:pointer; font-size:13px; } .vid img { width:100%; border-radius:6px; } .vid span { display:block; color:#666; }
+  .ytf { width:100%; aspect-ratio:16/9; border:0; border-radius:8px; grid-column:1/-1; }
+  .linkbtn { text-decoration:none; display:inline-block; }
+  hr { border:0; border-top:1px solid #eee; margin:14px 0; }
+  body { padding-bottom:70px; }
+  #musicDock { position:fixed; right:10px; bottom:10px; width:min(400px,calc(100% - 20px)); background:#fff; border:2px solid #d4c8f2; border-radius:12px; box-shadow:0 3px 12px rgba(120,90,190,.25); z-index:10; overflow:hidden; }
+  #musicHead { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; font-weight:bold; cursor:pointer; }
+  #musicBody { padding:0 12px 12px; }
+  #musicDock.closed #musicBody { display:none; }
+  #musicFrame { width:100%; height:152px; border:0; border-radius:12px; margin-top:8px; }
+  @media (max-width:760px) { #learnGrid { grid-template-columns:1fr; } }
+  @media print { body { background:#fff; } .btn, header, .noprint { display:none !important; } }
+</style>
+</head>
+<body>
+
+<header><h1>Electrical Engineering Notes and Slides by Rachael Kiamba</h1></header>
+
+<!-- ============ HOME PAGE ============ -->
+<main id="homePage">
+  <section class="card">
+    <h2>Who is studying?</h2>
+    <input type="text" id="nameInput" placeholder="Your name or username" maxlength="30">
+    <input type="text" id="countryInput" placeholder="Your country, e.g. Kenya" maxlength="40">
+    <input type="text" id="uniInput" placeholder="Your university" maxlength="80">
+    <input type="text" id="degreeInput" placeholder="The degree course you are studying" maxlength="80">
+    <button class="btn" onclick="saveProfile()">Save my details</button>
+    <p id="greeting" style="font-weight:bold"></p>
+    <p class="muted" id="progressText"></p>
+  </section>
+
+  <button class="btn big" onclick="openLearn()">Let's learn kiddo</button>
+</main>
+
+<!-- ============ LEARN PAGE ============ -->
+<main id="learnPage" class="hidden">
+  <button class="btn small noprint" onclick="goHome()">&larr; Back</button>
+  <h2 id="learnTitle" style="margin:12px 0">Let's learn</h2>
+
+  <div id="learnGrid">
+    <!-- left side bar -->
+    <aside class="card noprint">
+      <h3 style="margin-top:0">My units</h3>
+      <div id="unitList"></div>
+      <input type="text" id="unitInput" placeholder="Add a unit, e.g. Circuit Theory" onkeydown="if(event.key==='Enter')addUnit()">
+      <button class="btn small" onclick="addUnit()">Add unit</button>
+      <details style="margin-top:14px">
+        <summary>YouTube videos (optional)</summary>
+        <p class="muted">Paste a free YouTube Data API key to play videos right on this site. Without it you get buttons that open YouTube results.</p>
+        <input type="text" id="ytKey" placeholder="YouTube API key">
+        <button class="btn small" onclick="saveYT()">Save key</button>
+      </details>
+    </aside>
+
+    <div id="mainCol">
+      <section class="card" id="noUnit">
+        <h2>Welcome</h2>
+        <p>Add your first unit in the side bar. Then click it to upload files and photos under it, sorted by topic.</p>
+        <button class="btn" onclick="recommendDegree()">Recommend learning content for my degree</button>
+      </section>
+
+      <div id="unitPanel" class="hidden">
+        <section class="card">
+          <h2 id="unitTitle"></h2>
+          <div id="topicChips"></div>
+          <button class="btn small" onclick="recFor(-1)">Recommend notes and videos for this unit</button>
+          <button class="btn small noprint" onclick="removeUnit()">Remove unit</button>
+          <hr>
+          <input type="text" id="upTopic" list="topicList" placeholder="Topic, e.g. Ohm's law">
+          <datalist id="topicList"></datalist>
+          <label class="muted">Documents (PDF, Word, PowerPoint, text)</label>
+          <input type="file" id="fileInput" multiple accept=".pdf,.docx,.pptx,.txt,.md">
+          <label class="muted">Photos of notes or slides</label>
+          <input type="file" id="photoInput" multiple accept="image/*">
+          <button class="btn" onclick="saveFiles()">Upload to this unit</button>
+          <button class="btn" onclick="addTopic()">Add topic only</button>
+          <p class="muted">Photos are read with text recognition, so clear, printed or neat writing works best. Files stay saved in this browser.</p>
+          <div id="fileList"></div>
+        </section>
+
+        <section class="card">
+          <h2>Study Tools</h2>
+          <select id="fileSelect"></select>
+          <button class="btn" onclick="runTool('points')">Key Points</button>
+          <button class="btn" onclick="runTool('questions')">Practice Questions</button>
+          <button class="btn" onclick="runTool('summary')">Exam Week Summary</button>
+          <button class="btn" onclick="document.getElementById('output').innerHTML=''">Clear</button>
+          <div class="output" id="output"></div>
+        </section>
+      </div>
+
+      <section class="card hidden" id="recCard">
+        <h2>Recommended for you</h2>
+        <div id="recOut"></div>
+      </section>
+
+      <section class="card noprint">
+        <h2>Tricky Questions</h2>
+        <p class="muted">Upload a photo of a difficult question (or type it). The site reads it, searches the web and brings back detailed explanations.</p>
+        <input type="file" id="trickyFile" accept="image/*">
+        <textarea id="trickyText" rows="3" placeholder="Or type / correct the question here"></textarea>
+        <button class="btn" onclick="explainTricky()">Search and explain</button>
+        <div class="output" id="trickyOut"></div>
+        <hr>
+        <h3>Search YouTube for help</h3>
+        <input type="text" id="ytQ" placeholder="Search anything on YouTube, e.g. how to solve Thevenin equivalent" onkeydown="if(event.key==='Enter')trickyYT()">
+        <button class="btn" onclick="trickyYT()">Search YouTube</button>
+        <div class="output" id="ytOut"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ MUSIC (stays on screen on both pages) ============ -->
+<div id="musicDock" class="noprint closed">
+  <div id="musicHead" onclick="toggleMusic()"><span>Study music</span><span id="musicArrow">Open</span></div>
+  <div id="musicBody">
+    <p style="margin:4px 0 8px">I know studying can be tedious so why don't you just listen to some music from your music?</p>
+    <select id="musicService" onchange="musicHint()">
+      <option value="spotify">Spotify</option>
+      <option value="youtube">YouTube Music</option>
+    </select>
+    <input type="text" id="musicLink" placeholder="Paste a Spotify playlist, album or song link">
+    <button class="btn small" onclick="loadMusic()">Play</button>
+    <p class="muted" style="margin:6px 0 0">Your username remembers your choice, so you only paste the link once. For full songs, be signed in to Spotify or YouTube in this browser.</p>
+    <iframe id="musicFrame" class="hidden" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
+const dec = s => { const t = document.createElement("textarea"); t.innerHTML = s; return t.value; };
+
+/* ============ MUSIC ============ */
+function toggleMusic() {
+  const closed = $("musicDock").classList.toggle("closed");
+  $("musicArrow").textContent = closed ? "Open" : "Hide";
+}
+function musicHint() {
+  $("musicLink").placeholder = $("musicService").value === "spotify"
+    ? "Paste a Spotify playlist, album or song link"
+    : "Paste a YouTube Music playlist or song link";
+}
+const musicKey = () => "eeMusic_" + (username || "guest");
+function loadMusic(link, svc) {
+  svc = svc || $("musicService").value;
+  link = link || $("musicLink").value.trim();
+  let src = "";
+  if (svc === "spotify") {
+    const m = link.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/);
+    if (m) src = "https://open.spotify.com/embed/" + m[1] + "/" + m[2];
+  } else {
+    const l = link.match(/[?&]list=([\w-]+)/), v = link.match(/(?:[?&]v=|youtu\.be\/)([\w-]{11})/);
+    if (l) src = "https://www.youtube.com/embed/videoseries?list=" + l[1];
+    else if (v) src = "https://www.youtube.com/embed/" + v[1];
+  }
+  if (!src) { alert("That link does not look right. Use the Share option in the app and copy the link."); return; }
+  $("musicFrame").src = src;
+  $("musicFrame").classList.remove("hidden");
+  try { localStorage.setItem(musicKey(), JSON.stringify({ svc, link })); } catch (e) {}
+}
+function restoreMusic() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(musicKey())); } catch (e) {}
+  if (s) { $("musicService").value = s.svc; $("musicLink").value = s.link; musicHint(); loadMusic(s.link, s.svc); }
+  else { $("musicFrame").src = ""; $("musicFrame").classList.add("hidden"); $("musicLink").value = ""; }
+}
+window.addEventListener("load", restoreMusic);
+
+/* ============ DATABASE ============ */
+const dbPromise = new Promise((resolve, reject) => {
+  const req = indexedDB.open("eeNotesDB", 1);
+  req.onupgradeneeded = () => req.result.createObjectStore("files", { keyPath:"id", autoIncrement:true });
+  req.onsuccess = () => resolve(req.result);
+  req.onerror = () => reject(req.error);
+});
+function dbRun(mode, action) {
+  return dbPromise.then(db => new Promise((resolve, reject) => {
+    const t = db.transaction("files", mode);
+    const request = action(t.objectStore("files"));
+    t.oncomplete = () => resolve(request ? request.result : null);
+    t.onerror = () => reject(t.error);
+  }));
+}
+const allFiles = async () => (await dbRun("readonly", s => s.getAll())) || [];
+
+/* ============ PROFILE + PROGRESS ============ */
+let username = "", profile = {};
+try { username = localStorage.getItem("eeUsername") || ""; } catch (e) {}
+const profKey = () => "eeProfile_" + (username || "guest");
+function loadProfile() { try { profile = JSON.parse(localStorage.getItem(profKey())) || {}; } catch (e) { profile = {}; } }
+
+function saveProfile() {
+  const v = $("nameInput").value.trim();
+  if (!v) { alert("Type your name first."); return; }
+  username = v;
+  try { localStorage.setItem("eeUsername", v); } catch (e) {}
+  profile = { country:$("countryInput").value.trim(), uni:$("uniInput").value.trim(), degree:$("degreeInput").value.trim() };
+  try { localStorage.setItem(profKey(), JSON.stringify(profile)); } catch (e) {}
+  loadUnits(); curUnit = units[0] ? units[0].id : null;
+  showName(); refreshAll(); restoreMusic();
+}
+function showName() {
+  $("nameInput").value = username;
+  $("countryInput").value = profile.country || "";
+  $("uniInput").value = profile.uni || "";
+  $("degreeInput").value = profile.degree || "";
+  const bits = [profile.degree, profile.uni, profile.country].filter(Boolean).join(", ");
+  $("greeting").textContent = username ? "Hello, " + username + "!" + (bits ? " " + bits + "." : "") : "";
+}
+const progressKey = () => "eeProgress_" + (username || "guest");
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem(progressKey())) || { studied:{} }; } catch (e) { return { studied:{} }; }
+}
+function setStudied(id, v) {
+  const p = getProgress(); p.studied[id] = v;
+  try { localStorage.setItem(progressKey(), JSON.stringify(p)); } catch (e) {}
+  refreshAll();
+}
+
+/* ============ PAGES ============ */
+function openLearn() {
+  if (!username) { alert("Please type and save your details first."); $("nameInput").focus(); return; }
+  $("homePage").classList.add("hidden"); $("learnPage").classList.remove("hidden");
+  $("learnTitle").textContent = "Let's learn, " + username + "!";
+  if (!curU()) curUnit = units[0] ? units[0].id : null;
+  renderUnits(); renderUnit();
+  window.scrollTo(0, 0);
+}
+function goHome() { $("learnPage").classList.add("hidden"); $("homePage").classList.remove("hidden"); refreshHome(); }
+
+/* ============ UNITS ============ */
+const unitsKey = () => "eeUnits_" + (username || "guest");
+let units = [], curUnit = null;
+function loadUnits() { try { units = JSON.parse(localStorage.getItem(unitsKey())) || []; } catch (e) { units = []; } }
+function saveUnits() { try { localStorage.setItem(unitsKey(), JSON.stringify(units)); } catch (e) {} }
+function curU() { return curUnit === "none" ? { id:"none", name:"Unsorted files", topics:[] } : units.find(x => x.id === curUnit); }
+
+function addUnit() {
+  const n = $("unitInput").value.trim(); if (!n) return;
+  const u = { id:"u" + Date.now(), name:n, topics:[] };
+  units.push(u); saveUnits(); $("unitInput").value = "";
+  selectUnit(u.id);
+}
+function selectUnit(id) { curUnit = id; renderUnits(); renderUnit(); }
+async function removeUnit() {
+  const u = units.find(x => x.id === curUnit); if (!u) return;
+  if (!confirm("Remove " + u.name + " and all of its files?")) return;
+  for (const f of (await allFiles()).filter(f => f.unit === u.id)) await dbRun("readwrite", s => s.delete(f.id));
+  units = units.filter(x => x.id !== u.id); saveUnits();
+  curUnit = units[0] ? units[0].id : null;
+  refreshAll();
+}
+function pushTopic(t) {
+  const u = units.find(x => x.id === curUnit);
+  if (u && !u.topics.includes(t)) { u.topics.push(t); saveUnits(); }
+}
+function addTopic() {
+  const t = $("upTopic").value.trim();
+  if (!t || !units.find(x => x.id === curUnit)) return;
+  pushTopic(t); $("upTopic").value = ""; renderUnit();
+}
+
+async function renderUnits() {
+  const unsorted = (await allFiles()).some(f => !f.unit);
+  let h = units.map(u => '<div class="unit' + (u.id === curUnit ? " on" : "") + '" onclick="selectUnit(\'' + u.id + '\')">' + escapeHtml(u.name) + "</div>").join("");
+  if (unsorted) h += '<div class="unit' + (curUnit === "none" ? " on" : "") + '" onclick="selectUnit(\'none\')">Unsorted files</div>';
+  $("unitList").innerHTML = h || '<p class="muted">No units yet.</p>';
+}
+function fileRow(f, progress) {
+  return '<div class="file-row"><div class="name">' + escapeHtml(f.name) + "</div>" +
+    '<label><input type="checkbox" ' + (progress.studied[f.id] ? "checked" : "") + ' onchange="setStudied(' + f.id + ', this.checked)"> Studied</label>' +
+    '<div><button class="btn small" onclick="openFile(' + f.id + ')">View</button>' +
+    '<button class="btn small" onclick="deleteFile(' + f.id + ')">Delete</button></div></div>';
+}
+async function renderUnit() {
+  const u = curU();
+  $("noUnit").classList.toggle("hidden", !!u); $("unitPanel").classList.toggle("hidden", !u);
+  if (!u) return;
+  $("unitTitle").textContent = u.name;
+  $("topicChips").innerHTML = u.topics.length
+    ? u.topics.map((t, i) => '<span class="chip" onclick="recFor(' + i + ')">' + escapeHtml(t) + "</span>").join("") + '<p class="muted">Tap a topic to get notes and videos for it.</p>'
+    : '<p class="muted">No topics yet. Type one below, then upload files under it.</p>';
+  $("topicList").innerHTML = u.topics.map(t => '<option value="' + escapeHtml(t) + '">').join("");
+  const files = (await allFiles()).filter(f => curUnit === "none" ? !f.unit : f.unit === curUnit);
+  const progress = getProgress(), g = {};
+  files.forEach(f => (g[f.topic || "General"] = g[f.topic || "General"] || []).push(f));
+  let h = "";
+  Object.keys(g).forEach(t => { h += "<h4>" + escapeHtml(t) + "</h4>"; g[t].forEach(f => h += fileRow(f, progress)); });
+  $("fileList").innerHTML = h || '<p class="muted">No files in this unit yet.</p>';
+  $("fileSelect").innerHTML = files.length
+    ? files.map(f => '<option value="' + f.id + '">' + escapeHtml((f.topic ? f.topic + " - " : "") + f.name) + "</option>").join("")
+    : '<option value="">No files uploaded</option>';
+}
+async function refreshHome() {
+  const files = await allFiles(), p = getProgress();
+  const done = files.filter(f => p.studied[f.id]).length;
+  $("progressText").textContent = files.length ? "Progress: " + done + " of " + files.length + " files marked as studied" : "";
+}
+function refreshAll() { refreshHome(); renderUnits(); renderUnit(); }
+
+/* ============ FILES ============ */
+const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+async function saveFiles() {
+  if (!curU()) { alert("Add a unit and click it first."); return; }
+  const list = [...$("fileInput").files, ...$("photoInput").files], topic = $("upTopic").value.trim();
+  if (!list.length) { alert("Choose at least one file or photo first."); return; }
+  for (const f of list) await dbRun("readwrite", s => s.add({ name:f.name, type:f.type, added:Date.now(), unit:curUnit === "none" ? "" : curUnit, topic, blob:f }));
+  if (topic) pushTopic(topic);
+  $("fileInput").value = ""; $("photoInput").value = ""; $("upTopic").value = "";
+  refreshAll();
+}
+async function openFile(id) { const f = await dbRun("readonly", s => s.get(id)); window.open(URL.createObjectURL(f.blob), "_blank"); }
+async function deleteFile(id) { if (!confirm("Delete this file?")) return; await dbRun("readwrite", s => s.delete(id)); refreshAll(); }
+
+/* ============ READ TEXT (documents + photos) ============ */
+async function ocr(blob) { const r = await Tesseract.recognize(blob, "eng"); return r.data.text; }
+
+async function extractText(rec) {
+  const name = rec.name.toLowerCase();
+  if (rec.type.startsWith("image/") || /\.(png|jpe?g|webp|gif|bmp)$/.test(name)) return ocr(rec.blob);
+  const buf = await rec.blob.arrayBuffer();
+  if (name.endsWith(".txt") || name.endsWith(".md")) return new TextDecoder().decode(buf);
+  if (name.endsWith(".pdf")) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf = await pdfjsLib.getDocument({ data:buf }).promise;
+    let text = "";
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const c = await (await pdf.getPage(i)).getTextContent();
+      text += c.items.map(it => it.str).join(" ") + " ";
+    }
+    return text;
+  }
+  if (name.endsWith(".docx")) return (await mammoth.extractRawText({ arrayBuffer:buf })).value;
+  if (name.endsWith(".pptx")) {
+    const zip = await JSZip.loadAsync(buf);
+    const names = Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n))
+      .sort((a, b) => parseInt(a.match(/\d+/)[0]) - parseInt(b.match(/\d+/)[0]));
+    let text = "";
+    for (const n of names) {
+      const xml = await zip.files[n].async("string");
+      text += [...xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m => m[1]).join(". ") + ". ";
+    }
+    return text;
+  }
+  throw new Error("This file type cannot be read.");
+}
+
+/* ============ TEXT ANALYSIS ============ */
+const STOP = new Set(("the and for with are was were been this that these those from can will which when then than also such not but into their its has have had may more most other some any each used use using one two they them what how why you your our all only about over under between because while where there here should would could").split(" "));
+const BOOST = /(defined|law|theorem|formula|voltage|current|resistance|power|frequency|circuit|impedance|capacitor|inductor|transformer|equals|measured|unit)/i;
+
+function splitSentences(text) {
+  let found = text.replace(/\s+/g, " ").match(/[^.!?]+[.!?]+/g) || [];
+  if (found.length < 3) found = text.split(/\n+/);
+  return found.map(s => s.trim()).filter(s => s.length >= 40 && s.length <= 300);
+}
+function wordFreq(sentences) {
+  const freq = {};
+  (sentences.join(" ").toLowerCase().match(/[a-z]{4,}/g) || []).forEach(w => { if (!STOP.has(w)) freq[w] = (freq[w] || 0) + 1; });
+  return freq;
+}
+function topTerms(freq, n) { return Object.keys(freq).sort((a, b) => freq[b] - freq[a]).slice(0, n); }
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+
+function rankSentences(text, n) {
+  const sentences = splitSentences(text), freq = wordFreq(sentences);
+  const scored = sentences.map((s, i) => {
+    const w = s.toLowerCase().match(/[a-z]{3,}/g) || [];
+    let score = w.reduce((t, x) => t + (freq[x] || 0), 0) / Math.sqrt(w.length || 1);
+    if (BOOST.test(s)) score *= 1.4;
+    if (/=/.test(s)) score *= 1.3;
+    return { s, i, score };
+  });
+  return scored.sort((a, b) => b.score - a.score).slice(0, n).sort((a, b) => a.i - b.i).map(x => x.s);
+}
+const getKeyPoints = text => rankSentences(text, 8);
+
+/* ============ PRACTICE QUESTIONS ============ */
+let QS = [];
+function makeQuestions(text) {
+  const sentences = splitSentences(text), freq = wordFreq(sentences), terms = topTerms(freq, 30);
+  const pool = sentences.slice().sort((a, b) => (BOOST.test(b) ? 1 : 0) - (BOOST.test(a) ? 1 : 0));
+  const pickTarget = s => (s.match(/[A-Za-z]{5,}/g) || []).filter(w => !STOP.has(w.toLowerCase()))
+    .sort((a, b) => (freq[b.toLowerCase()] || 0) - (freq[a.toLowerCase()] || 0))[0];
+  const blank = (s, t) => s.replace(new RegExp("\\b" + t + "\\b", "i"), "________");
+  const out = [], used = new Set();
+
+  // Multiple choice
+  for (const s of pool) {
+    if (out.filter(q => q.type === "mcq").length >= 5) break;
+    const t = pickTarget(s); if (!t) continue;
+    const wrong = shuffle(terms.filter(w => w !== t.toLowerCase())).slice(0, 3);
+    if (wrong.length < 3) continue;
+    used.add(s);
+    out.push({ type:"mcq", q:"Choose the word that completes the sentence: " + blank(s, t), answer:t.toLowerCase(), opts:shuffle([t.toLowerCase(), ...wrong]) });
+  }
+  // Fill in the blank
+  for (const s of pool.filter(s => !used.has(s))) {
+    if (out.filter(q => q.type === "fill").length >= 5) break;
+    const t = pickTarget(s); if (!t) continue;
+    used.add(s);
+    out.push({ type:"fill", q:"Fill in the blank: " + blank(s, t), answer:t.toLowerCase() });
+  }
+  // Definitions
+  const def = /^(?:The |A |An )?([A-Za-z][A-Za-z\s-]{2,40}?) (is|are|refers to|is defined as|means) (.+)$/;
+  for (const s of sentences) {
+    const m = s.match(def);
+    if (m && out.filter(q => q.type === "short").length < 3) out.push({ type:"short", q:"Explain: what " + (m[2] === "are" ? "are " : "is ") + m[1].trim() + "?", answer:s });
+  }
+  // Formulas
+  sentences.filter(s => /=/.test(s)).slice(0, 2).forEach(s =>
+    out.push({ type:"short", q:"Explain this relationship and where it is used: " + s, answer:"Compare your answer with your notes: " + s }));
+  return out;
+}
+function renderQuestions(qs) {
+  const label = { mcq:"Multiple choice", fill:"Fill in the blanks", short:"Short answer" };
+  let html = "";
+  ["mcq", "fill", "short"].forEach(type => {
+    const items = qs.map((q, i) => ({ q, i })).filter(x => x.q.type === type);
+    if (!items.length) return;
+    html += "<h4>" + label[type] + "</h4><ol>";
+    items.forEach(({ q, i }) => {
+      html += "<li>" + escapeHtml(q.q);
+      if (type === "mcq") q.opts.forEach((o, j) => html += '<button class="opt" id="o' + i + "_" + j + '" onclick="pickOpt(' + i + "," + j + ')">' + escapeHtml(o) + "</button>");
+      if (type === "fill") html += '<br><input type="text" class="blank" id="f' + i + '" placeholder="Your answer"><button class="btn small" onclick="checkFill(' + i + ')">Check</button> <span id="r' + i + '"></span>';
+      if (type === "short") html += "<details><summary>Show answer</summary>" + escapeHtml(q.answer) + "</details>";
+      html += "</li>";
+    });
+    html += "</ol>";
+  });
+  return html;
+}
+function pickOpt(i, j) {
+  const q = QS[i];
+  q.opts.forEach((o, k) => {
+    const b = $("o" + i + "_" + k);
+    b.disabled = true;
+    if (o === q.answer) b.classList.add("right"); else if (k === j) b.classList.add("wrong");
+  });
+}
+function checkFill(i) {
+  const v = $("f" + i).value.trim().toLowerCase();
+  $("r" + i).textContent = v === QS[i].answer ? "Correct!" : "Not quite. Answer: " + QS[i].answer;
+}
+
+/* ============ EXAM WEEK SUMMARY ============ */
+function makeSummary(text, fileName) {
+  const sentences = splitSentences(text), freq = wordFreq(sentences);
+  const key = rankSentences(text, 14);
+  const formulas = sentences.filter(s => /=/.test(s)).slice(0, 5);
+  const defs = key.filter(s => /\b(is|are|refers to|defined as|means)\b/i.test(s) && !formulas.includes(s)).slice(0, 5);
+  const main = key.filter(s => !formulas.includes(s) && !defs.includes(s)).slice(0, 6);
+  const list = a => "<ul>" + a.map(s => "<li>" + escapeHtml(s) + "</li>").join("") + "</ul>";
+  let h = "<h3>Exam Week Summary: " + escapeHtml(fileName) + "</h3>";
+  h += '<div class="sumbox"><strong>Words to know</strong><br>' + topTerms(freq, 12).map(escapeHtml).join(", ") + "</div>";
+  if (defs.length) h += '<div class="sumbox"><strong>Definitions</strong>' + list(defs) + "</div>";
+  if (formulas.length) h += '<div class="sumbox"><strong>Formulas and laws</strong>' + list(formulas) + "</div>";
+  if (main.length) h += '<div class="sumbox"><strong>Main ideas</strong>' + list(main) + "</div>";
+  h += '<button class="btn small noprint" onclick="window.print()">Print or save as PDF</button>';
+  h += '<p class="wish">I wish you all the best on your test engineer ' + escapeHtml(username) + '</p>';
+  return h;
+}
+
+/* ============ RUN TOOLS ============ */
+async function runTool(kind) {
+  const out = $("output"), id = parseInt($("fileSelect").value);
+  if (!id) { out.innerHTML = "<p>Please upload and select a file first.</p>"; return; }
+  out.innerHTML = "<p>Reading your notes, please wait (photos can take a little longer)...</p>";
+  try {
+    const rec = await dbRun("readonly", s => s.get(id));
+    const text = await extractText(rec);
+    if (text.trim().length < 60) { out.innerHTML = "<p>I could not find enough readable text. For photos, try a clearer, well-lit picture.</p>"; return; }
+    if (kind === "points") {
+      out.innerHTML = "<h3>Key Points: " + escapeHtml(rec.name) + "</h3><ul>" + getKeyPoints(text).map(p => "<li>" + escapeHtml(p) + "</li>").join("") + "</ul>";
+    } else if (kind === "questions") {
+      QS = makeQuestions(text);
+      out.innerHTML = QS.length ? "<h3>Practice Questions: " + escapeHtml(rec.name) + "</h3>" + renderQuestions(QS) : "<p>Not enough content to make questions.</p>";
+    } else {
+      out.innerHTML = makeSummary(text, rec.name);
+    }
+  } catch (err) { out.innerHTML = "<p>Something went wrong: " + escapeHtml(err.message) + "</p>"; }
+}
+
+/* ============ YOUTUBE ============ */
+function saveYT() {
+  const k = $("ytKey").value.trim();
+  try { localStorage.setItem("eeYTKey", k); } catch (e) {}
+  alert(k ? "Saved. Videos will now play right on this page." : "Key removed.");
+}
+function playYT(id, el) {
+  el.outerHTML = '<iframe class="ytf" src="https://www.youtube.com/embed/' + id + '?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+}
+async function ytSearch(q, elId) {
+  const el = $(elId);
+  let key = ""; try { key = localStorage.getItem("eeYTKey") || ""; } catch (e) {}
+  const open = '<a class="btn small linkbtn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '">Open YouTube results</a>';
+  if (!key) { el.innerHTML = "<p>" + open + '</p><p class="muted">Add a free YouTube key in the side bar to play videos right here.</p>'; return; }
+  el.innerHTML = '<p class="muted">Searching YouTube...</p>';
+  try {
+    const d = await J("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&videoEmbeddable=true&q=" + encodeURIComponent(q) + "&key=" + encodeURIComponent(key));
+    el.innerHTML = '<div class="vids">' + d.items.map(v => '<div class="vid" onclick="playYT(\'' + v.id.videoId + '\', this)"><img src="' + escapeHtml(v.snippet.thumbnails.medium.url) + '" alt=""><b>' + escapeHtml(dec(v.snippet.title)) + "</b><span>" + escapeHtml(dec(v.snippet.channelTitle)) + "</span></div>").join("") + "</div><p>" + open + "</p>";
+  } catch (e) {
+    el.innerHTML = "<p>" + open + '</p><p class="muted">Could not load videos with your key. Check that it is correct and that YouTube Data API v3 is enabled.</p>';
+  }
+}
+function trickyYT() {
+  const q = $("ytQ").value.trim() || $("trickyText").value.trim().slice(0, 100);
+  if (!q) { $("ytOut").innerHTML = "<p>Type what you want to search for.</p>"; return; }
+  ytSearch(q, "ytOut");
+}
+
+/* ============ RECOMMENDATIONS (notes + videos for your unit, university and degree) ============ */
+async function wikiPages(q, n) {
+  const d = await J("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=" + n + "&prop=extracts|info&exintro=1&explaintext=1&exsentences=8&inprop=url&format=json&origin=*&gsrsearch=" + encodeURIComponent(q));
+  return Object.values((d.query || {}).pages || {}).sort((a, b) => a.index - b.index);
+}
+const wikiBox = p => '<div class="sumbox"><strong>' + escapeHtml(p.title) + "</strong><p>" + escapeHtml(p.extract || "") + '</p><a href="' + p.fullurl + '" target="_blank" rel="noopener">Read the full article</a></div>';
+
+function recFor(i) { const u = curU(); if (!u) return; recommend(i < 0 ? u.name : u.topics[i] + " " + u.name); }
+function recommendDegree() {
+  if (!profile.degree) { alert("Add your degree course on the home page first."); return; }
+  recommend(profile.degree);
+}
+async function recommend(base) {
+  $("recCard").classList.remove("hidden");
+  const deg = profile.degree || "", uni = profile.uni || "", cn = profile.country || "";
+  const g = q => "https://www.google.com/search?q=" + encodeURIComponent(q.trim());
+  const L = [
+    ["Lecture notes (PDF)", base + " " + deg + " lecture notes pdf"],
+    ["Notes from " + (uni || "universities"), uni + " " + deg + " " + base + " notes"],
+    ["Past papers", uni + " " + base + " past papers " + cn],
+    ["Free textbooks", base + " " + deg + " free textbook"]
+  ];
+  $("recOut").innerHTML = "<h3>" + escapeHtml(base) + "</h3><p>" +
+    L.map(x => '<a class="btn small linkbtn" target="_blank" rel="noopener" href="' + g(x[1]) + '">' + escapeHtml(x[0]) + "</a>").join(" ") +
+    '</p><h4>Explanations</h4><div id="recWiki"><p class="muted">Finding explanations...</p></div><h4>Videos</h4><div id="recYT"></div>';
+  $("recCard").scrollIntoView({ behavior:"smooth" });
+  ytSearch(base + " " + deg + " lecture", "recYT");
+  try {
+    const pg = await wikiPages(base + " " + deg, 3);
+    $("recWiki").innerHTML = pg.length ? pg.map(wikiBox).join("") : '<p class="muted">No quick explanations found. Try the notes buttons above.</p>';
+  } catch (e) { $("recWiki").innerHTML = '<p class="muted">Could not load explanations. Check your internet connection.</p>'; }
+}
+
+/* ============ TRICKY QUESTIONS (photo -> web search -> explanation) ============ */
+async function explainTricky() {
+  const out = $("trickyOut"), file = $("trickyFile").files[0];
+  let q = $("trickyText").value.trim();
+  if (!file && !q) { out.innerHTML = "<p>Upload a photo of the question or type it first.</p>"; return; }
+  try {
+    if (file && !q) {
+      out.innerHTML = "<p>Reading the photo...</p>";
+      q = (await ocr(file)).replace(/\s+/g, " ").trim();
+      $("trickyText").value = q;
+    }
+    if (q.length < 8) { out.innerHTML = "<p>I could not read the question. Type it in the box above and search again.</p>"; return; }
+    out.innerHTML = "<p>Searching the web...</p>";
+    const words = [...new Set((q.toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !STOP.has(w)))].slice(0, 8).join(" ");
+    if (!$("ytQ").value) $("ytQ").value = words;
+    const pages = await wikiPages(words + " " + (profile.degree || ""), 4);
+    let h = "<h3>Your question</h3><p>" + escapeHtml(q) + "</p>";
+    if (pages.length) h += "<h3>Detailed explanations found</h3>" + pages.map(wikiBox).join("");
+    else h += "<p>No matching explanations found. Try editing the question above to the key terms.</p>";
+    h += '<p class="muted">These explain the concepts behind your question. Use them to work out the steps, then check against your lecturer\'s notes.</p>' +
+      '<a class="btn small linkbtn" target="_blank" rel="noopener" href="https://www.google.com/search?q=' + encodeURIComponent(q) + '">Search Google for worked solutions</a>';
+    out.innerHTML = h;
+  } catch (err) { out.innerHTML = "<p>Something went wrong: " + escapeHtml(err.message) + ". Check your internet connection.</p>"; }
+}
+
+window.addEventListener("load", () => {
+  loadProfile(); loadUnits(); showName();
+  try { $("ytKey").value = localStorage.getItem("eeYTKey") || ""; } catch (e) {}
+  curUnit = units[0] ? units[0].id : null;
+  refreshAll();
+});
+</script>
+</body>
+</html>
